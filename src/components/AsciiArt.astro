@@ -1,0 +1,135 @@
+---
+const drawings = {
+  cut: String.raw`         [v]
+          |
+ +--------|  +--------+
+ : [] []  |  :  [] [] :
+ | .::::. |  | .::::. |
+ : [] []  |  :  [] [] :
+ +--------|  +--------+`,
+  audio: String.raw`           #
+       +   #      .
+   +  .#. +##  .  #+
+--+#+ #######++# +##+.-
+   +  '#' +##  '  #+
+       +   #      '
+           #`,
+  caption: String.raw`  +-----------------+
+  |   ###########   |
+  :   #    #    #   :
+  :        #        :
+  :        #        :
+  |      #####      |
+  +-----------------+`,
+  mp4: String.raw`   _____________
+  / / / / / / / /
+ +-------------+
+ |     #>      |
+ |     ##>     |  -->
+ |     #>      |
+ +-------------+`,
+  tray: String.raw`  +              :             .
+            .   :#:   .
+        :       :#:        +
+                :#:
+          .:#########:.
+             '+###+'
+  .   _____    '+'    _____   .
+     /::::/           \::::\
+    /____'-------------'____\
+    |  .:============:.  *  |
+    '-----------------------'`,
+  chat: String.raw`   .---------------.        +
+   |     .---.     |
+   |    '    :     |      .
+   |       .-'     |-----------.
+   |       .       |           |
+   '---.   .-------'  *  *  *  |
+        \ /    |               |
+  +      '     '--------.  .---'
+                         \/`,
+  logo: String.raw`.######  ##  ##     ##  .#####.  .######  ##   ##  ########
+##       ##  ##     ##  ##   ##  ##       ##   ##     ##
+##       ##  ##     ##  ##   ##  ##       ##   ##     ##
+'#####.  ##  ##  #  ##  ##   ##  ##       ##   ##     ##
+     ##  ##  ## ### ##  ##   ##  ##       ##   ##     ##
+     ##  ##  #### ####  ##   ##  ##       ##   ##     ##
+######'  ##  '##' '##'  '#####'  '######  '#####'     ##    ######`,
+  film: '+ ' + '[ ]  '.repeat(64) + '+',
+} as const;
+
+interface Props { kind: keyof typeof drawings }
+const { kind } = Astro.props;
+const compact = kind === 'tray' ? '::..  [ v ]  ..::' : kind === 'chat' ? '( ? ) -- ( ... )' : '';
+---
+<pre class:list={['ascii-art', kind]} aria-hidden="true">{drawings[kind]}</pre>
+{compact && <span class="mini" aria-hidden="true">{compact}</span>}
+
+<style>
+  .mini { display: none; }
+  .ascii-art {
+    margin: 0;
+    width: fit-content;
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--signal);
+    font: 600 clamp(.75rem, .92vw, .98rem)/1 var(--mono);
+    font-variant-ligatures: none;
+    white-space: pre;
+    text-transform: none;
+    user-select: none;
+    pointer-events: none;
+  }
+  @supports (background-clip: text) {
+    .ascii-art {
+      background-image: linear-gradient(135deg, #4d9fff, #b4dcff 48%, #2385f5 86%);
+      background-clip: text;
+      color: transparent;
+    }
+  }
+  .film {
+    width: 100%;
+    color: #4e89c6;
+    font-size: .67rem;
+    font-weight: 500;
+    margin: 32px 0 12px;
+    background: none;
+    mask-image: linear-gradient(90deg, #000 40%, #0005 88%, transparent);
+  }
+  .tray, .chat {
+    margin-top: 38px;
+    font-size: clamp(.875rem, 1.17vw, 1.28rem);
+    line-height: 1.06;
+  }
+  .logo {
+    width: 100%;
+    font-size: min(2.13vw, 38px);
+    font-weight: 750;
+    line-height: .94;
+    letter-spacing: .004em;
+    @supports (background-clip: text) {
+      background-image: linear-gradient(#63adff, #1873dc 60%, #0e478b);
+    }
+    margin-bottom: clamp(38px, 6vw, 120px);
+  }
+  @media (max-width: 1050px) {
+    .tray, .chat { margin-top: 0; font-size: 1.4vw; }
+  }
+  @media (max-width: 700px) {
+    .tray, .chat { display: none; }
+    .mini {
+      display: block;
+      position: absolute;
+      top: 0;
+      right: 0;
+      color: var(--blue);
+      font: 500 10px/1.5 var(--mono);
+      white-space: pre;
+      user-select: none;
+    }
+    .film { margin-top: 20px; }
+  }
+  @media (forced-colors: active) {
+    .ascii-art { background: none; color: CanvasText; }
+  }
+</style>

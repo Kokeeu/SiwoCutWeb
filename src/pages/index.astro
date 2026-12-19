@@ -3,7 +3,8 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
-import { ArrowUp, ArrowUpRight, AudioLines, Captions, Clapperboard, Plus, Scissors } from '@lucide/astro';
+import { ArrowUp, ArrowUpRight, Plus } from '@lucide/astro';
+import AsciiArt from '../components/AsciiArt.astro';
 import Brand from '../components/Brand.astro';
 import Hero from '../components/Hero.astro';
 import Liquid from '../components/Liquid.astro';
@@ -13,10 +14,10 @@ import Downloads from '../components/Downloads';
 import { repository } from '../lib/project';
 
 const features = [
-  [Scissors, 'Al fotograma', 'Recorta, divide y reordena clips. Avanza fotograma a fotograma para dar con el corte exacto.'],
-  [AudioLines, 'A tu ritmo', 'Añade música en una pista independiente. Usa la forma de onda y las marcas de ritmo para sincronizar los cortes.'],
-  [Captions, 'Con letra propia', 'Anima títulos, añade imágenes y resalta la letra de una canción palabra por palabra.'],
-  [Clapperboard, 'Directo a MP4', 'Exporta para Reels, Shorts o TikTok. Elige entre 24, 30 y 60 fps, con resoluciones de hasta 2304 × 4096.'],
+  ['cut', 'Al fotograma', 'Recorta, divide y reordena clips. Avanza fotograma a fotograma para dar con el corte exacto.'],
+  ['audio', 'A tu ritmo', 'Añade música en una pista independiente. Usa la forma de onda y las marcas de ritmo para sincronizar los cortes.'],
+  ['caption', 'Con letra propia', 'Anima títulos, añade imágenes y resalta la letra de una canción palabra por palabra.'],
+  ['mp4', 'Directo a MP4', 'Exporta para Reels, Shorts o TikTok. Elige entre 24, 30 y 60 fps, con resoluciones de hasta 2304 × 4096.'],
 ] as const;
 const questions = [
   ['¿Cuánto cuesta exportar?', 'Lo mismo que editar. SiwoCut es gratuito, sin suscripciones ni marcas de agua obligatorias.'],
@@ -46,12 +47,12 @@ const description = 'Corta, monta y exporta videos en 9:16 para TikTok, Reels y 
     <main>
       <Hero />
       <section id="funciones" class="wrap block-section">
-        <div class="eyebrow">[ 01 ] &nbsp; El editor</div>
-        <h2>De la idea al MP4<span>.</span></h2>
+        <div class="eyebrow">El editor</div>
+        <h2>Esto es SiwoCut<span>.</span></h2>
         <div class="features">
-          {features.map(([Icon, label, text]) => (
+          {features.map(([art, label, text]) => (
             <div>
-              <Icon size={25} stroke-width={1.6} />
+              <AsciiArt kind={art} />
               <h3>{label}</h3>
               <p>{text}</p>
             </div>
@@ -61,18 +62,24 @@ const description = 'Corta, monta y exporta videos en 9:16 para TikTok, Reels y 
       <Templates />
       <section id="descargas">
         <div class="wrap block-section split">
-          <div>
-            <div class="eyebrow">[ 03 ] &nbsp; Descargas</div>
-            <h2>Bueno, <br />¿lo probamos<span>?</span></h2>
-            <p class="intro">Elige tu sistema operativo. Ya casi estamos.</p>
+          <div class="split-title">
+            <div>
+              <div class="eyebrow">Descargas</div>
+              <h2>Bueno, <br />¿lo probamos<span>?</span></h2>
+              <p class="intro">Elige tu sistema operativo. Ya casi estamos.</p>
+            </div>
+            <AsciiArt kind="tray" />
           </div>
           <Downloads client:visible />
         </div>
       </section>
       <section id="preguntas" class="wrap block-section split">
-        <div>
-          <div class="eyebrow">[ 04 ] &nbsp; Preguntas frecuentes</div>
-          <h2>Por si acaso<span>.</span></h2>
+        <div class="split-title">
+          <div>
+            <div class="eyebrow">Preguntas frecuentes</div>
+            <h2>Por si acaso<span>.</span></h2>
+          </div>
+          <AsciiArt kind="chat" />
         </div>
         <div class="faq">
           {questions.map(([question, answer]) => (
@@ -85,12 +92,13 @@ const description = 'Corta, monta y exporta videos en 9:16 para TikTok, Reels y 
       </section>
       <section class="source wrap block-section">
         <div>
-          <div class="eyebrow">[ 05 ] &nbsp; Código abierto</div>
+          <div class="eyebrow">Código abierto</div>
           <h2>También puedes editar el editor<span>.</span></h2>
         </div>
         <Liquid href={repository}><GitHub /> Ver en GitHub <ArrowUpRight size={16} /></Liquid>
       </section>
     </main>
+    <div class="wrap"><AsciiArt kind="logo" /></div>
     <footer class="wrap">
       <Brand />
       <a href={repository + '/issues'}>Reportar un problema ↗</a>
