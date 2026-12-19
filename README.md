@@ -1,6 +1,6 @@
 # SiwoCut Web
 
-Web estática en español para descargar [SiwoCut](https://github.com/Kokeeu/SiwoCut). Astro, TypeScript estricto, Tailwind y dos componentes React para el panel de color y el centro de descargas.
+Web estática en español para descargar [SiwoCut](https://github.com/Kokeeu/SiwoCut). Astro, TypeScript estricto, Tailwind y React para el centro de descargas.
 
 ## Desarrollo
 
@@ -36,16 +36,15 @@ La línea `Visit` muestra la URL de la vista previa. Cada push a la rama `main` 
 
 ## Demo y contenido visual
 
-`src/components/Hero.astro` y `src/lib/editor.ts` combinan una secuencia de cuatro ilustraciones con una línea de tiempo de 24 segundos. La onda es ilustrativa. La demo no reproduce audio ni procesa archivos del visitante. `src/lib/ascii.ts` genera los caracteres en Canvas a partir de la luminancia. Se puede pausar y arrastrar el cabezal en cualquier pantalla. En escritorio también se puede seleccionar un clip y ajustar el color. Con movimiento reducido, la reproducción comienza en pausa.
+`src/components/Hero.astro` y `src/lib/editor.ts` combinan una secuencia de cuatro ilustraciones con una línea de tiempo de 24 segundos. La onda es ilustrativa. La demo no reproduce audio ni procesa archivos del visitante. `src/lib/ascii.ts` genera los caracteres en Canvas a partir de la luminancia. Se puede pausar y arrastrar el cabezal en cualquier pantalla. El desplazamiento de la página no cambia el estilo ASCII. Con movimiento reducido, la reproducción comienza en pausa.
 
-El icono, `ClipColorPanel.tsx`, `RangeSlider.tsx` y las funciones de color de `src/lib/colorAdjustments.ts` proceden de SiwoCut (revisión local `3227d38`, GPL v3, véase `LICENSE`). El diseño de la demo adapta el espacio de trabajo al navegador. Las seis muestras de plantillas son composiciones ilustrativas de la web.
+El icono procede de SiwoCut (revisión local `3227d38`, GPL v3, véase `LICENSE`). El diseño de la demo adapta el espacio de trabajo al navegador. Las seis muestras de plantillas son composiciones ilustrativas de la web.
 
 La portada, la línea de tiempo y la galería comparten cuatro imágenes aportadas por el usuario. Los archivos de distribución en `public/` son `power.webp`, `ruri.webp`, `estrella.webp` y `burbujas.webp` (720 × 1280). Las imágenes se ajustan completas al lienzo sin deformar su proporción. El cuarto archivo proviene de la ilustración identificada como @unkcska (X).
 
 ## Revisión visual
 
-- En móvil, comprobar que la página se desplaza libremente y el editor permanece en ASCII al bajar y subir. Debajo de las pistas se muestran las funciones, sin panel de color.
-- En escritorio, comprobar la transición con la portada fija y el acceso directo con «El editor».
-- Pausar, mover el cabezal y cambiar de clip. Probar B/N, Brillo y Restablecer sobre el mismo fotograma.
+- En móvil y escritorio, comprobar que la página se desplaza libremente y la portada permanece en ASCII. El enlace «El editor» debe llevar a las funciones.
+- Pausar, mover el cabezal y cambiar de clip.
 - Recorrer la galería, las descargas y las preguntas con el teclado. Verificar la vista con movimiento reducido.
 - Comparar los enlaces de dos versiones con GitHub Releases y confirmar que un fallo de la API deja los enlaces de respaldo disponibles.

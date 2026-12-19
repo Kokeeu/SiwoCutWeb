@@ -1,14 +1,13 @@
 ---
-import { ArrowDown, ArrowUpRight, AudioLines, Download, Film, Menu, Pause, Play, SkipBack, SkipForward, SlidersHorizontal, X } from '@lucide/astro';
+import { ArrowDown, ArrowUpRight, AudioLines, Download, Film, Menu, Pause, Play, SkipBack, SkipForward, X } from '@lucide/astro';
 import Brand from './Brand.astro';
-import ColorDemo from './ColorDemo';
 import GitHub from './GitHub.astro';
 import Liquid from './Liquid.astro';
 import { clips, duration, repository, shots } from '../lib/project';
 import '../styles/hero.css';
 
 const navigation = [
-  ['#editor', 'El editor'],
+  ['#funciones', 'El editor'],
   ['#plantillas', 'Plantillas'],
   ['#descargas', 'Descargas'],
   ['#preguntas', 'Preguntas'],
@@ -20,7 +19,6 @@ const waveform = Array.from({ length: 660 }, (_, i) => {
 }).join('');
 ---
 <section id="inicio" aria-label="SiwoCut">
-  <div id="editor" tabindex="-1"></div>
   <div class="stage">
     <header>
       <div class="wrap flex items-center justify-between">
@@ -71,19 +69,6 @@ const waveform = Array.from({ length: 660 }, (_, i) => {
         ▂▄▆▃▂▆█▅▂▃▅▁▃▇▅▂▆▃▂▅▃▂<br/>
         └──────────────────────────╯
       </div>
-      <aside class="library demo" inert aria-label="Medios de ejemplo">
-        <h3><Film size={17} /> Medios <span>[{String(shots.length).padStart(2, '0')}]</span></h3>
-        {shots.map((shot, i) => (
-          <button data-shot={i} aria-pressed={i === 0}>
-            <img src={`/${shot.id}.webp`} alt="" width="74" height="48" />
-            <span>{shot.name}<small>720 × 1280</small></span>
-          </button>
-        ))}
-      </aside>
-      <aside class="inspector demo" inert aria-label="Inspector de color de ejemplo">
-        <h3><SlidersHorizontal size={17} /> Color y apariencia</h3>
-        <ColorDemo client:visible />
-      </aside>
     </div>
 
     <div class="dock">
@@ -94,8 +79,7 @@ const waveform = Array.from({ length: 660 }, (_, i) => {
           <button id="next" aria-label="Clip siguiente"><SkipForward size={15} fill="currentColor" /></button>
           <span class="time" aria-hidden="true"><span id="clock">00:05:00</span> / 00:{duration}:00</span>
         </div>
-        <a class="explore" href="#editor"><ArrowDown size={15} /> Explorar el editor</a>
-        <a class="explore more" href="#funciones"><ArrowDown size={15} /> Ver funciones</a>
+        <a class="explore" href="#funciones"><ArrowDown size={15} /> Ver funciones</a>
         <span class="spec">1080 × 1920 &nbsp; / &nbsp; 30 FPS</span>
       </div>
 

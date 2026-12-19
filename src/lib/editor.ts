@@ -3,13 +3,6 @@ import { clips, duration } from './project';
 
 export function initEditor() {
   const stage = document.querySelector<HTMLElement>('.stage')!;
-  const story = document.getElementById('inicio')!;
-  const pitch = document.querySelector<HTMLElement>('.pitch')!;
-  const editor = document.getElementById('editor')!;
-  const monitor = stage.querySelector<HTMLElement>('.monitor')!;
-  const compact = matchMedia('(max-width: 760px), (pointer: coarse) and (max-height: 540px)');
-  const panels = document.querySelectorAll<HTMLElement>('.demo');
-  const choices = document.querySelectorAll<HTMLButtonElement>('[data-shot]');
   const images = Array.from(document.querySelectorAll<HTMLImageElement>('.stills img'));
   const strips = document.querySelectorAll<HTMLCanvasElement>('.strip canvas');
   const ascii = document.querySelector<HTMLCanvasElement>('#ascii')!;
@@ -24,7 +17,6 @@ export function initEditor() {
   const starts = clips.map((_, i) => clips.slice(0, i).reduce((sum, clip) => sum + clip.seconds, 0));
   let time = seek.valueAsNumber;
   let index = -1;
-  let progress = 0;
   let visible = true;
   let playing = !reduced.matches;
   let pointer: { x: number; y: number } | null = null;
@@ -33,7 +25,7 @@ export function initEditor() {
 
   function draw() {
     const frame = frames.get(clips[index].shot);
-    if (frame && progress < 1) frame.draw(ascii, time, pointer);
+    frame?.draw(ascii, time, pointer);
     ascii.classList.toggle('ready', Boolean(frame));
   }
 
@@ -44,7 +36,6 @@ export function initEditor() {
       index = selected;
       const shot = clips[index].shot;
       images.forEach((image, i) => image.hidden = i !== shot);
-      choices.forEach((button, i) => button.setAttribute('aria-pressed', String(i === shot)));
       strips.forEach((strip, i) => strip.parentElement?.classList.toggle('selected', i === index));
     }
     seek.value = String(value);
@@ -74,16 +65,10 @@ export function initEditor() {
     move(value);
   }
 
-  document.querySelector('.inspector')!.addEventListener('focusin', () => {
-    if (playing) jumpTo(time);
-  });
   toggle.onclick = () => { playing = !playing; playback(); };
   seek.oninput = () => jumpTo(seek.valueAsNumber);
   document.getElementById('prev')!.onclick = () => jumpTo(starts[(index + clips.length - 1) % clips.length]);
   document.getElementById('next')!.onclick = () => jumpTo(starts[(index + 1) % clips.length]);
-  choices.forEach((button, i) => {
-    button.onclick = () => jumpTo(starts[clips.findIndex(clip => clip.shot === i)]);
-  });
   ascii.onpointermove = event => {
     if (reduced.matches || !playing) return;
     pointer = { x: event.offsetX / ascii.clientWidth, y: event.offsetY / ascii.clientHeight };
@@ -100,37 +85,6 @@ export function initEditor() {
       draw();
     }).catch(() => { /* The original still remains visible without canvas. */ });
   });
-
-  function setReveal(next: number, showDemo: boolean) {
-    if (progress !== next) {
-      progress = next;
-      stage.style.setProperty('--reveal', String(progress));
-      if (progress < 1 && (!playing || !ascii.classList.contains('ready'))) draw();
-    }
-    stage.classList.toggle('editing', showDemo);
-    pitch.toggleAttribute('inert', showDemo);
-    panels.forEach(panel => panel.toggleAttribute('inert', !showDemo));
-  }
-
-  function revealDesktop() {
-    const distance = Math.max(1, story.offsetHeight - stage.offsetHeight);
-    const fraction = Math.min(1, Math.max(0, -story.getBoundingClientRect().top / distance));
-    const showDemo = fraction > .4;
-    const next = reduced.matches ? Number(showDemo) : Math.min(1, fraction * 1.25);
-    setReveal(next, showDemo);
-  }
-
-  function layout() {
-    if (compact.matches) {
-      window.removeEventListener('scroll', revealDesktop);
-      monitor.before(editor);
-      setReveal(0, false);
-    } else {
-      story.prepend(editor);
-      window.addEventListener('scroll', revealDesktop, { passive: true });
-      revealDesktop();
-    }
-  }
 
   const setMenu = (open: boolean) => {
     menu.setAttribute('aria-expanded', String(open));
@@ -152,15 +106,9 @@ export function initEditor() {
   reduced.addEventListener('change', () => {
     playing = !reduced.matches;
     playback();
-    if (!compact.matches) revealDesktop();
   });
-  compact.addEventListener('change', layout);
   new ResizeObserver(paintStrips).observe(stage.querySelector('.sequence')!);
-  window.addEventListener('resize', () => {
-    if (!compact.matches) revealDesktop();
-  });
   stage.classList.add('interactive');
   move(time);
-  layout();
   playback();
 }
