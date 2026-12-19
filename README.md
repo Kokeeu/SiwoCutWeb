@@ -44,7 +44,8 @@ La portada, la línea de tiempo y la galería comparten cuatro imágenes aportad
 
 ## Revisión visual
 
-- En escritorio y móvil, comprobar que el titular, los botones y el lienzo no se solapen y que la transición de ASCII a color se invierta al subir.
+- En móvil, comprobar que el primer gesto desplaza la portada, que el lienzo pasa a color cuando el titular sale de pantalla y que vuelve a ASCII al subir. El inspector debe aparecer debajo de las pistas, sin tapar el texto.
+- En escritorio, comprobar la transición con la portada fija y el acceso directo con «El editor».
 - Pausar, mover el cabezal y cambiar de clip. Probar B/N, Brillo y Restablecer sobre el mismo fotograma.
 - Recorrer la galería, las descargas y las preguntas con el teclado. Verificar la vista con movimiento reducido.
 - Comparar los enlaces de dos versiones con GitHub Releases y confirmar que un fallo de la API deja los enlaces de respaldo disponibles.

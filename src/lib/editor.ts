@@ -5,6 +5,10 @@ export function initEditor() {
   const stage = document.querySelector<HTMLElement>('.stage')!;
   const story = document.getElementById('inicio')!;
   const pitch = document.querySelector<HTMLElement>('.pitch')!;
+  const editor = document.getElementById('editor')!;
+  const monitor = stage.querySelector<HTMLElement>('.monitor')!;
+  const heading = pitch.querySelector('h1')!;
+  const compact = matchMedia('(max-width: 760px), (pointer: coarse) and (max-height: 540px)');
   const panels = document.querySelectorAll<HTMLElement>('.demo');
   const choices = document.querySelectorAll<HTMLButtonElement>('[data-shot]');
   const images = Array.from(document.querySelectorAll<HTMLImageElement>('.stills img'));
@@ -98,20 +102,46 @@ export function initEditor() {
     }).catch(() => { /* The original still remains visible without canvas. */ });
   });
 
-  function reveal() {
-    const top = story.getBoundingClientRect().top;
+  function setReveal(next: number, showDemo: boolean) {
+    if (progress !== next) {
+      progress = next;
+      stage.style.setProperty('--reveal', String(progress));
+      if (progress < 1 && (!playing || !ascii.classList.contains('ready'))) draw();
+    }
+    stage.classList.toggle('editing', showDemo);
+    pitch.toggleAttribute('inert', !compact.matches && showDemo);
+    panels.forEach(panel => panel.toggleAttribute('inert', !compact.matches && !showDemo));
+  }
+
+  function revealDesktop() {
     const distance = Math.max(1, story.offsetHeight - stage.offsetHeight);
-    const fraction = Math.min(1, Math.max(0, -top / distance));
+    const fraction = Math.min(1, Math.max(0, -story.getBoundingClientRect().top / distance));
     const showDemo = fraction > .4;
     const next = reduced.matches ? Number(showDemo) : Math.min(1, fraction * 1.25);
-    if (progress === next) return;
-    progress = next;
-    stage.style.setProperty('--reveal', String(progress));
-    stage.classList.toggle('editing', showDemo);
-    pitch.inert = showDemo;
-    panels.forEach(panel => panel.inert = !showDemo);
-    if (progress < 1 && (!playing || !ascii.classList.contains('ready'))) draw();
+    setReveal(next, showDemo);
   }
+
+  const headingObserver = new IntersectionObserver(([entry]) => {
+    if (!compact.matches) return;
+    const pastTitle = entry.boundingClientRect.bottom <= 0;
+    setReveal(Number(pastTitle), pastTitle);
+  });
+
+  function layout() {
+    if (compact.matches) {
+      window.removeEventListener('scroll', revealDesktop);
+      monitor.before(editor);
+      const pastTitle = heading.getBoundingClientRect().bottom <= 0;
+      setReveal(Number(pastTitle), pastTitle);
+      headingObserver.observe(heading);
+    } else {
+      headingObserver.disconnect();
+      story.prepend(editor);
+      window.addEventListener('scroll', revealDesktop, { passive: true });
+      revealDesktop();
+    }
+  }
+
   const setMenu = (open: boolean) => {
     menu.setAttribute('aria-expanded', String(open));
     stage.classList.toggle('open', open);
@@ -129,11 +159,18 @@ export function initEditor() {
     playback();
   }).observe(stage);
   document.addEventListener('visibilitychange', playback);
-  reduced.addEventListener('change', () => { playing = !reduced.matches; playback(); reveal(); });
-  window.addEventListener('scroll', reveal, { passive: true });
-  window.addEventListener('resize', () => { paintStrips(); reveal(); });
+  reduced.addEventListener('change', () => {
+    playing = !reduced.matches;
+    playback();
+    if (!compact.matches) revealDesktop();
+  });
+  compact.addEventListener('change', layout);
+  new ResizeObserver(paintStrips).observe(stage.querySelector('.sequence')!);
+  window.addEventListener('resize', () => {
+    if (!compact.matches) revealDesktop();
+  });
   stage.classList.add('interactive');
   move(time);
-  reveal();
+  layout();
   playback();
 }
