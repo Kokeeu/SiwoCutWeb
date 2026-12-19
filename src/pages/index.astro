@@ -1,0 +1,101 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { ArrowUp, ArrowUpRight, AudioLines, Captions, Clapperboard, Plus, Scissors } from '@lucide/astro';
+import Brand from '../components/Brand.astro';
+import Hero from '../components/Hero.astro';
+import Liquid from '../components/Liquid.astro';
+import GitHub from '../components/GitHub.astro';
+import Templates from '../components/Templates.astro';
+import Downloads from '../components/Downloads';
+import { repository } from '../lib/project';
+
+const features = [
+  [Scissors, 'Al fotograma', 'Recorta, divide y reordena clips. Avanza fotograma a fotograma para dar con el corte exacto.'],
+  [AudioLines, 'A tu ritmo', 'Añade música en una pista independiente. Usa la forma de onda y las marcas de ritmo para sincronizar los cortes.'],
+  [Captions, 'Con letra propia', 'Anima títulos, añade imágenes y resalta la letra de una canción palabra por palabra.'],
+  [Clapperboard, 'Directo a MP4', 'Exporta para Reels, Shorts o TikTok. Elige entre 24, 30 y 60 fps, con resoluciones de hasta 2304 × 4096.'],
+] as const;
+const questions = [
+  ['¿Cuánto cuesta exportar?', 'Lo mismo que editar. SiwoCut es gratuito, sin suscripciones ni marcas de agua obligatorias.'],
+  ['¿Necesito una cuenta o conexión a internet?', 'Puedes editar y exportar archivos locales sin cuenta y sin conexión. Para importar un video público de YouTube desde el escritorio sí necesitas internet.'],
+  ['¿Puedo usar mis videos horizontales?', 'Sí. El lienzo es vertical, pero puedes reencuadrar el video, recortar bordes o completar el fondo con un desenfoque, un color o un degradado.'],
+  ['¿Dónde se guardan mis videos?', 'SiwoCut procesa el video en tu equipo. En escritorio eliges dónde guardar el MP4. En Android lo encontrarás en Movies/SiwoCut.'],
+  ['¿Qué contiene un archivo .siwocut?', 'Guarda los cortes, las capas y los ajustes del proyecto. Conserva también los videos originales. Si los mueves, podrás volver a vincularlos al abrir el proyecto.'],
+];
+const title = 'SiwoCut — Editor de video vertical gratis y de código abierto';
+const description = 'Corta, monta y exporta videos en 9:16 para TikTok, Reels y Shorts. Descarga SiwoCut para Windows, macOS, Linux y Android.';
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#08090b" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/siwocut.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a href="#descargas" class="skip">Saltar a descargas</a>
+    <main>
+      <Hero />
+      <section id="funciones" class="wrap block-section">
+        <div class="eyebrow">[ 01 ] &nbsp; El editor</div>
+        <h2>De la idea al MP4<span>.</span></h2>
+        <div class="features">
+          {features.map(([Icon, label, text]) => (
+            <div>
+              <Icon size={25} stroke-width={1.6} />
+              <h3>{label}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <Templates />
+      <section id="descargas">
+        <div class="wrap block-section split">
+          <div>
+            <div class="eyebrow">[ 03 ] &nbsp; Descargas</div>
+            <h2>Bueno, <br />¿lo probamos<span>?</span></h2>
+            <p class="intro">Elige tu sistema operativo. Ya casi estamos.</p>
+          </div>
+          <Downloads client:visible />
+        </div>
+      </section>
+      <section id="preguntas" class="wrap block-section split">
+        <div>
+          <div class="eyebrow">[ 04 ] &nbsp; Preguntas frecuentes</div>
+          <h2>Por si acaso<span>.</span></h2>
+        </div>
+        <div class="faq">
+          {questions.map(([question, answer]) => (
+            <details>
+              <summary>{question}<Plus size={19} /></summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <section class="source wrap block-section">
+        <div>
+          <div class="eyebrow">[ 05 ] &nbsp; Código abierto</div>
+          <h2>También puedes editar el editor<span>.</span></h2>
+        </div>
+        <Liquid href={repository}><GitHub /> Ver en GitHub <ArrowUpRight size={16} /></Liquid>
+      </section>
+    </main>
+    <footer class="wrap">
+      <Brand />
+      <a href={repository + '/issues'}>Reportar un problema ↗</a>
+      <a href={repository + '/blob/HEAD/LICENSE'}>GPL v3 ↗</a>
+      <a href="#inicio">Volver arriba <ArrowUp size={15} /></a>
+    </footer>
+  </body>
+</html>

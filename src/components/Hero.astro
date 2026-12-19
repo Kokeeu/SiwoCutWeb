@@ -1,0 +1,135 @@
+---
+import { ArrowDown, ArrowUpRight, AudioLines, Download, Film, Menu, Pause, Play, SkipBack, SkipForward, SlidersHorizontal, X } from '@lucide/astro';
+import Brand from './Brand.astro';
+import ColorDemo from './ColorDemo';
+import GitHub from './GitHub.astro';
+import Liquid from './Liquid.astro';
+import { clips, duration, repository, shots } from '../lib/project';
+import '../styles/hero.css';
+
+const navigation = [
+  ['#editor', 'El editor'],
+  ['#plantillas', 'Plantillas'],
+  ['#descargas', 'Descargas'],
+  ['#preguntas', 'Preguntas'],
+];
+const waveform = Array.from({ length: 660 }, (_, i) => {
+  const envelope = .62 + .26 * Math.cos(i * .084) + .12 * Math.sin(i * .43);
+  const height = 2 + 18 * envelope * (.28 + .72 * Math.abs(Math.sin(i * i * 77.3)));
+  return `M${2*i} ${Math.round(20 - height)}v${Math.round(2 * height)}`;
+}).join('');
+---
+<section id="inicio" aria-label="SiwoCut">
+  <div id="editor" tabindex="-1"></div>
+  <div class="stage">
+    <header>
+      <div class="wrap flex items-center justify-between">
+        <Brand />
+        <nav id="nav" aria-label="Principal">
+          {navigation.map(([href, label]) => <a href={href}>{label}</a>)}
+        </nav>
+        <div class="flex items-center gap-4">
+          <Liquid href="#descargas" compact>Descargar <ArrowDown size={16} class="download" /></Liquid>
+          <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menú principal">
+            <Menu /><X />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <div class="wrap pitch">
+        <div class="eyebrow"><i></i> SiwoCut <span>/</span> Código abierto</div>
+        <h1>Sí, otro editor<br />de video<span>.</span></h1>
+        <p>Corta, monta y exporta en vertical. Cuando pulses exportar, solo te preguntaremos dónde guardarlo.</p>
+        <div class="actions">
+          <Liquid href="#descargas" primary><Download class="download" size={20} /> Descargar SiwoCut</Liquid>
+          <Liquid href={repository}><GitHub /> GitHub <ArrowUpRight size={16} /></Liquid>
+        </div>
+      </div>
+      <div class="monitor">
+        <div class="portrait" id="preview">
+          <div class="stills">
+            {shots.map((shot, i) => <img src={`/${shot.id}.webp`} width="720" height="1280"
+              alt={shot.alt} fetchpriority={i === 0 ? 'high' : 'auto'} hidden={i !== 0} />)}
+          </div>
+          <canvas id="ascii" aria-hidden="true"></canvas>
+          <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <span class="frame-label" aria-hidden="true">[ 9:16 ]</span>
+        </div>
+      </div>
+      <div class="ghost" aria-hidden="true">
+        <div>╭─ [ CLIP ] ────────────────╮</div>
+        <p>├─ Transformación ───── [−]</p>
+        Escala<br/>━━━━━━━●────────── 100%<br/>
+        X +000 &nbsp; Y +000
+        <p>├─ Color ────────────── [−]</p>
+        Brillo<br/>━━━━━━━━●───────── +00<br/>
+        Contraste<br/>━━━━━━━━━━●─────── +12<br/>
+        Saturación<br/>━━━━━━━━━━━━●───── +24
+        <p>├─ Audio ────────────── [−]</p>
+        ▂▄▆▃▂▆█▅▂▃▅▁▃▇▅▂▆▃▂▅▃▂<br/>
+        └──────────────────────────╯
+      </div>
+      <aside class="library demo" inert aria-label="Medios de ejemplo">
+        <h3><Film size={17} /> Medios <span>[{String(shots.length).padStart(2, '0')}]</span></h3>
+        {shots.map((shot, i) => (
+          <button data-shot={i} aria-pressed={i === 0}>
+            <img src={`/${shot.id}.webp`} alt="" width="74" height="48" />
+            <span>{shot.name}<small>720 × 1280</small></span>
+          </button>
+        ))}
+      </aside>
+      <aside class="inspector demo" inert aria-label="Inspector de color de ejemplo">
+        <h3><SlidersHorizontal size={17} /> Color y apariencia</h3>
+        <ColorDemo client:visible />
+      </aside>
+    </div>
+
+    <div class="dock">
+      <div class="transport">
+        <div class="flex items-center">
+          <button id="prev" aria-label="Clip anterior"><SkipBack size={15} fill="currentColor" /></button>
+          <button id="toggle" aria-label="Reproducir vista previa"><Play size={18} fill="currentColor" /><Pause size={18} fill="currentColor" /></button>
+          <button id="next" aria-label="Clip siguiente"><SkipForward size={15} fill="currentColor" /></button>
+          <span class="time" aria-hidden="true"><span id="clock">00:05:00</span> / 00:{duration}:00</span>
+        </div>
+        <a class="explore" href="#editor"><ArrowDown size={15} /> Explorar el editor</a>
+        <a class="explore more" href="#funciones"><ArrowDown size={15} /> Ver funciones</a>
+        <span class="spec">1080 × 1920 &nbsp; / &nbsp; 30 FPS</span>
+      </div>
+
+      <div class="tracks">
+        <div class="channels" aria-hidden="true"><span></span><Film size={16} /><AudioLines size={18} /></div>
+        <div class="sequence">
+          <div class="ruler" aria-hidden="true">
+            {Array.from({ length: 12 }, (_, index) => <span>00:{String(index*2).padStart(2,'0')}</span>)}
+          </div>
+          <div class="filmstrip" aria-hidden="true">
+            {clips.map(({ shot, seconds }) => (
+              <div class="strip" style={`flex: ${seconds}; background-image: url(/${shots[shot].id}.webp)`}>
+                <canvas></canvas>
+              </div>
+            ))}
+          </div>
+          <svg class="wave" aria-hidden="true" viewBox="0 0 1320 40" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="sound" gradientUnits="userSpaceOnUse" x1="-105" x2="105" gradientTransform="translate(275 0)">
+                <stop stop-color="#2b91fa" />
+                <stop offset=".5" stop-color="#b6e1ff" />
+                <stop offset="1" stop-color="#2b91fa" />
+              </linearGradient>
+            </defs>
+            <path d={waveform} stroke="url(#sound)" stroke-width="1.36"/>
+          </svg>
+          <div id="head" aria-hidden="true"></div>
+          <input id="seek" aria-label="Posición en la vista previa, en segundos" type="range" min="0" max={duration} value="5" step="0.1" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { initEditor } from '../lib/editor';
+  initEditor();
+</script>

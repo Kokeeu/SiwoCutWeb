@@ -1,0 +1,93 @@
+---
+import { ArrowLeft, ArrowRight } from '@lucide/astro';
+const cards = [
+  ['ruri', 'Cinema Estético', 'Nubes de julio', 'Una película de verano', 'cinema'],
+  ['power', 'Opening Anime', 'FRECUENCIA', 'OPENING 01  /  STEREO', 'anime'],
+  ['estrella', 'Top Musical', 'EN DIRECTO', 'TOP 03', 'top'],
+  ['burbujas', 'Letra y Estribillo', 'Me quedo en el aire', '♪', 'lyrics'],
+  ['ruri', 'Reels Minimal', 'La última canción', 'EN VIVO  /  23:48', 'reel'],
+  ['power', 'Hook y Dato', '¿Qué estás oyendo?', 'DATO 01', 'fact'],
+];
+---
+<section id="plantillas" class="wrap block-section">
+  <div class="eyebrow">[ 02 ] &nbsp; Plantillas</div>
+  <div class="section-title">
+    <h2>Antes del primer corte<span>.</span></h2>
+    <div class="arrows">
+      <button aria-label="Plantilla anterior" disabled><ArrowLeft size={20}/></button>
+      <button aria-label="Plantilla siguiente"><ArrowRight size={20}/></button>
+    </div>
+  </div>
+  <p class="intro">Elige una de las diez plantillas, cambia los textos y guarda tu propia versión. Aquí van seis ideas.</p>
+  <div class="gallery" tabindex="0" role="region" aria-label="Ejemplos de plantillas">
+    {cards.map(([id, label, title, subtitle, style]) => (
+      <figure>
+        <div class:list={['poster', style]} aria-hidden="true">
+          <img loading="lazy" width="720" height="1280" src={`/${id}.webp`} alt="" />
+          <small>{subtitle}</small>
+          <strong>{title}</strong>
+        </div>
+        <figcaption>{label}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+<script>
+  const gallery = document.querySelector<HTMLElement>('.gallery')!;
+  const [prev, next] = document.querySelectorAll<HTMLButtonElement>('.arrows button');
+  function update() {
+    prev.disabled = gallery.scrollLeft <= 1;
+    next.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1;
+  }
+  const step = () => gallery.children[1].getBoundingClientRect().left - gallery.children[0].getBoundingClientRect().left;
+  prev.onclick = () => gallery.scrollBy({ left: -step() });
+  next.onclick = () => gallery.scrollBy({ left: step() });
+  gallery.addEventListener('scroll', update, { passive: true });
+  new ResizeObserver(update).observe(gallery);
+</script>
+<style>
+  .arrows { display: flex; gap: 9px; }
+  button { border: 1px solid #444; padding: 12px; border-radius: 50%; }
+  button:hover { color: var(--signal); border-color: var(--signal); }
+  button:disabled { opacity: .3; cursor: default; }
+  .gallery {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 60px) / 4);
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #34577e #111;
+    padding-bottom: 24px;
+    margin-top: 48px;
+  }
+  figure { scroll-snap-align: start; }
+  .poster {
+    aspect-ratio: 9/16; border-radius: 8px; overflow: hidden; position: relative;
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+    padding: 8% 5% 20%; container-type: inline-size; isolation: isolate; text-align: center;
+    background: black; color: white;
+  }
+  img, .poster::after { position: absolute; inset: 0; z-index: -2; }
+  .poster::after { content: ''; z-index: -1; background: linear-gradient(transparent 40%, #02040bd9); }
+  img { transition: transform .6s; }
+  figure:hover img { transform: scale(1.04); }
+  strong { font: 700 13cqw/.96 var(--display); letter-spacing: -.05em; }
+  small { font: 5cqw var(--mono); margin-bottom: 5%; }
+  .cinema strong { font: italic 13cqw/1 Georgia, serif; }
+  .cinema small { font-size: 4cqw; letter-spacing: .08em; }
+  .anime small { background: #ff2d78; padding: 2% 4%; font-weight: bold; }
+  .anime strong { font-style: italic; letter-spacing: -.085em; }
+  .top { align-items: start; text-align: left; padding: 0 9% 3%; }
+  .top small { font-size: 7cqw; color: #fbbf24; font-weight: 800; margin-bottom: 1%; }
+  .top strong { font-size: 11cqw; }
+  .lyrics strong { text-shadow: 0 2px 10px #091a31; color: #88d8ff; }
+  .lyrics small { font-size: 17cqw; }
+  .reel small { position: absolute; top: 7%; }
+  .reel strong { font-size: 8cqw; border-bottom: 2px solid #22d3ee; padding-bottom: .5em; }
+  .fact small { color: #ffcf45; }
+  figcaption { font: 500 1.15rem var(--display); margin-top: 16px; }
+  @media (max-width: 900px) { .gallery { grid-auto-columns: 36%; } }
+  @media (max-width: 600px) { .gallery { grid-auto-columns: 68%; } .arrows { align-self: end; } }
+</style>
