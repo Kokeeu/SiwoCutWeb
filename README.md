@@ -18,15 +18,15 @@ Usa Node 24 y npm. Desde esta carpeta ejecuta `npm ci` y `npm run dev`. El puert
 
 `amplify.jsonc` define la aplicación `siwocut-web`. Amplify instala las dependencias con `npm ci`, compila Astro en la nube y publica `dist/`. El sitio es estático. No necesita un adaptador de servidor, variables secretas ni base de datos.
 
-Desde la raíz del proyecto, con AWS CLI v2 actualizado y permisos de Amplify, usa el perfil de tu cuenta y la región de la aplicación. Por ejemplo, para una vista previa en Virginia del Norte:
+La web se publica en [siwocut-web.amplify.app](https://siwocut-web.amplify.app). La región es `us-east-1`. Para preparar una vista previa manual con AWS CLI v2, selecciona tu identidad de despliegue en el navegador y comprueba el resultado de `get-caller-identity` antes de enviar el proyecto. Usa un perfil de desarrollo separado y evita el usuario raíz.
 
 ```powershell
-aws login --profile siwocut-web --region us-east-1
-aws amplifygen3 app list --profile siwocut-web --region us-east-1
-aws amplifygen3 deploy --env preview --profile siwocut-web --region us-east-1
+aws login --profile siwocut-deploy --region us-east-1
+aws sts get-caller-identity --profile siwocut-deploy --region us-east-1
+aws amplifygen3 deploy --env preview --profile siwocut-deploy --region us-east-1
 ```
 
-Comprueba que la cuenta y el nombre de la aplicación son los previstos antes de desplegar. El primer despliegue puede crear la aplicación y sus roles. El comando muestra la URL en la línea `Visit`. La conexión automática con GitHub se configura aparte. El archivo `amplify.yml` corresponde al flujo alternativo de Amplify Hosting.
+La línea `Visit` muestra la URL de la vista previa. Cada push a la rama `main` de `Kokeeu/SiwoCutWeb` activa un despliegue en producción. Las demás ramas y los pull requests no generan despliegues automáticos. Para comprobar qué rama y eventos activan un despliegue, consulta `aws amplifygen3 env get --env production --profile siwocut-deploy --region us-east-1`. El archivo `amplify.yml` corresponde al flujo alternativo de Amplify Hosting.
 
 ## Descargas
 
