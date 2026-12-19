@@ -14,9 +14,19 @@ Usa Node 24 y npm. Desde esta carpeta ejecuta `npm ci` y `npm run dev`. El puert
 - `npm run build` genera el sitio estático en `dist/`.
 - `npm run preview` sirve el resultado localmente.
 
-## Amplify Hosting
+## AWS Amplify Gen 3
 
-Conecta el repositorio de esta carpeta como aplicación independiente y elige la rama principal. La raíz del repositorio contiene `amplify.yml`. La configuración instala Node 24, usa `npm ci`, comprueba tipos y publica `dist/`. El sitio usa rutas desde la raíz del dominio y no necesita servidor, credenciales de GitHub ni variables de entorno.
+`amplify.jsonc` define la aplicación `siwocut-web`. Amplify instala las dependencias con `npm ci`, compila Astro en la nube y publica `dist/`. El sitio es estático. No necesita un adaptador de servidor, variables secretas ni base de datos.
+
+Desde la raíz del proyecto, con AWS CLI v2 actualizado y permisos de Amplify, usa el perfil de tu cuenta y la región de la aplicación. Por ejemplo, para una vista previa en Virginia del Norte:
+
+```powershell
+aws login --profile siwocut-web --region us-east-1
+aws amplifygen3 app list --profile siwocut-web --region us-east-1
+aws amplifygen3 deploy --env preview --profile siwocut-web --region us-east-1
+```
+
+Comprueba que la cuenta y el nombre de la aplicación son los previstos antes de desplegar. El primer despliegue puede crear la aplicación y sus roles. El comando muestra la URL en la línea `Visit`. La conexión automática con GitHub se configura aparte. El archivo `amplify.yml` corresponde al flujo alternativo de Amplify Hosting.
 
 ## Descargas
 
