@@ -7,7 +7,6 @@ export function initEditor() {
   const pitch = document.querySelector<HTMLElement>('.pitch')!;
   const editor = document.getElementById('editor')!;
   const monitor = stage.querySelector<HTMLElement>('.monitor')!;
-  const heading = pitch.querySelector('h1')!;
   const compact = matchMedia('(max-width: 760px), (pointer: coarse) and (max-height: 540px)');
   const panels = document.querySelectorAll<HTMLElement>('.demo');
   const choices = document.querySelectorAll<HTMLButtonElement>('[data-shot]');
@@ -109,8 +108,8 @@ export function initEditor() {
       if (progress < 1 && (!playing || !ascii.classList.contains('ready'))) draw();
     }
     stage.classList.toggle('editing', showDemo);
-    pitch.toggleAttribute('inert', !compact.matches && showDemo);
-    panels.forEach(panel => panel.toggleAttribute('inert', !compact.matches && !showDemo));
+    pitch.toggleAttribute('inert', showDemo);
+    panels.forEach(panel => panel.toggleAttribute('inert', !showDemo));
   }
 
   function revealDesktop() {
@@ -121,21 +120,12 @@ export function initEditor() {
     setReveal(next, showDemo);
   }
 
-  const headingObserver = new IntersectionObserver(([entry]) => {
-    if (!compact.matches) return;
-    const pastTitle = entry.boundingClientRect.bottom <= 0;
-    setReveal(Number(pastTitle), pastTitle);
-  });
-
   function layout() {
     if (compact.matches) {
       window.removeEventListener('scroll', revealDesktop);
       monitor.before(editor);
-      const pastTitle = heading.getBoundingClientRect().bottom <= 0;
-      setReveal(Number(pastTitle), pastTitle);
-      headingObserver.observe(heading);
+      setReveal(0, false);
     } else {
-      headingObserver.disconnect();
       story.prepend(editor);
       window.addEventListener('scroll', revealDesktop, { passive: true });
       revealDesktop();

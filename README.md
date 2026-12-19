@@ -36,7 +36,7 @@ La línea `Visit` muestra la URL de la vista previa. Cada push a la rama `main` 
 
 ## Demo y contenido visual
 
-`src/components/Hero.astro` y `src/lib/editor.ts` combinan una secuencia de cuatro ilustraciones con una línea de tiempo de 24 segundos. La onda es ilustrativa. La demo no reproduce audio ni procesa archivos del visitante. `src/lib/ascii.ts` genera los caracteres en Canvas a partir de la luminancia. Se puede pausar, arrastrar el cabezal, seleccionar un clip y ajustar el color. Con movimiento reducido, la reproducción comienza en pausa.
+`src/components/Hero.astro` y `src/lib/editor.ts` combinan una secuencia de cuatro ilustraciones con una línea de tiempo de 24 segundos. La onda es ilustrativa. La demo no reproduce audio ni procesa archivos del visitante. `src/lib/ascii.ts` genera los caracteres en Canvas a partir de la luminancia. Se puede pausar y arrastrar el cabezal en cualquier pantalla. En escritorio también se puede seleccionar un clip y ajustar el color. Con movimiento reducido, la reproducción comienza en pausa.
 
 El icono, `ClipColorPanel.tsx`, `RangeSlider.tsx` y las funciones de color de `src/lib/colorAdjustments.ts` proceden de SiwoCut (revisión local `3227d38`, GPL v3, véase `LICENSE`). El diseño de la demo adapta el espacio de trabajo al navegador. Las seis muestras de plantillas son composiciones ilustrativas de la web.
 
@@ -44,7 +44,7 @@ La portada, la línea de tiempo y la galería comparten cuatro imágenes aportad
 
 ## Revisión visual
 
-- En móvil, comprobar que el primer gesto desplaza la portada, que el lienzo pasa a color cuando el titular sale de pantalla y que vuelve a ASCII al subir. El inspector debe aparecer debajo de las pistas, sin tapar el texto.
+- En móvil, comprobar que la página se desplaza libremente y el editor permanece en ASCII al bajar y subir. Debajo de las pistas se muestran las funciones, sin panel de color.
 - En escritorio, comprobar la transición con la portada fija y el acceso directo con «El editor».
 - Pausar, mover el cabezal y cambiar de clip. Probar B/N, Brillo y Restablecer sobre el mismo fotograma.
 - Recorrer la galería, las descargas y las preguntas con el teclado. Verificar la vista con movimiento reducido.

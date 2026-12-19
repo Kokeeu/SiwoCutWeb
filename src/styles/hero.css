@@ -305,7 +305,7 @@
   }
   .stage header { min-height: 65px; }
   .workspace { display: contents; }
-  .workspace::before, .ghost, .library { display: none; }
+  .workspace::before, .ghost, .demo, .explore { display: none; }
   .pitch { text-align: center; padding-top: clamp(20px, 3.5svh, 34px); opacity: 1; transform: none; }
   .pitch .eyebrow, .actions { justify-content: center; }
   .pitch h1 { font-size: clamp(42px, 12.65vw, 68px); margin: 16px auto; }
@@ -321,28 +321,16 @@
       radial-gradient(ellipse at center, #0c2445, transparent 68%);
   }
   .portrait { position: absolute; height: calc(100% - 62px); }
-  #ascii.ready, .strip canvas, .monitor::before, .monitor::after { transition: opacity .36s ease-out; }
-  #seek, .inspector input { touch-action: pan-y pinch-zoom; }
+  .portrait:has(#ascii.ready) .stills { visibility: hidden; }
+  #seek { touch-action: pan-y pinch-zoom; }
   .frame-label { top: calc(100% + 9px); font-size: 9px; }
   .monitor::before { left: 9%; }
   .monitor::after { right: 9%; }
-  .inspector {
-    order: 1;
-    position: static;
-    margin: 16px auto 24px;
-    width: min(90%, 420px);
-    opacity: 1;
-    max-height: none;
-    overflow: visible;
-    transform: none;
-  }
-  .stage:not(.interactive) .inspector { display: none; }
-  .inspector h3 { margin-bottom: 10px; }
   .dock { --film: 32px; --audio: 23px; padding-bottom: 11px; }
   .transport { height: 46px; padding-inline: 4%; }
   .transport button { height: 44px; width: 40px; }
   .time { margin-left: 4px; font-size: 10px; }
-  .explore { font-size: 9px; gap: 5px; }
+  .spec { display: block; font-size: 9px; }
   .channels { width: 9%; }
   .channels, .sequence { grid-template-rows: 21px var(--film) var(--audio); gap: 3px; }
   .ruler { font-size: 8px; }
