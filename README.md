@@ -40,7 +40,7 @@ La línea `Visit` muestra la URL de la vista previa. Cada push a la rama `main` 
 
 El icono procede de SiwoCut (revisión local `3227d38`, GPL v3, véase `LICENSE`). El diseño de la demo adapta el espacio de trabajo al navegador. Las seis muestras de plantillas son composiciones ilustrativas de la web.
 
-La portada, la línea de tiempo y la galería comparten cuatro imágenes aportadas por el usuario. Los archivos de distribución en `public/` son `power.webp`, `ruri.webp`, `estrella.webp` y `burbujas.webp` (720 × 1280). Las imágenes se ajustan completas al lienzo sin deformar su proporción. El cuarto archivo proviene de la ilustración identificada como @unkcska (X).
+La galería utiliza seis imágenes diferentes aportadas por el usuario, en WebP de 720 × 1280 dentro de `public/`. El lienzo y la línea de tiempo comparten `ruri.webp`, `mosaico.webp`, `estrella.webp` y `burbujas.webp`. La ilustración de burbujas está identificada como @unkcska (X). Las tarjetas «Opening Anime» y «Reels Minimal» utilizan además `gafas.webp` y `televisores.webp`, respectivamente.
 
 ## Revisión visual
 

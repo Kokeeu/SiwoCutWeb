@@ -2,11 +2,11 @@
 import { ArrowLeft, ArrowRight } from '@lucide/astro';
 const cards = [
   ['ruri', 'Cinema Estético', 'Nubes de julio', 'Una película de verano', 'cinema'],
-  ['power', 'Opening Anime', 'FRECUENCIA', 'OPENING 01  /  STEREO', 'anime'],
+  ['gafas', 'Opening Anime', 'FRECUENCIA', 'OPENING 01  /  STEREO', 'anime'],
   ['estrella', 'Top Musical', 'EN DIRECTO', 'TOP 03', 'top'],
   ['burbujas', 'Letra y Estribillo', 'Me quedo en el aire', '♪', 'lyrics'],
-  ['ruri', 'Reels Minimal', 'La última canción', 'EN VIVO  /  23:48', 'reel'],
-  ['power', 'Hook y Dato', '¿Qué estás oyendo?', 'DATO 01', 'fact'],
+  ['televisores', 'Reels Minimal', 'La última canción', 'EN VIVO  /  23:48', 'reel'],
+  ['mosaico', 'Hook y Dato', '¿Qué estás oyendo?', 'DATO 01', 'fact'],
 ];
 ---
 <section id="plantillas" class="wrap block-section">
@@ -77,6 +77,8 @@ const cards = [
   small { font: 5cqw var(--mono); margin-bottom: 5%; }
   .cinema strong { font: italic 13cqw/1 Georgia, serif; }
   .cinema small { font-size: 4cqw; letter-spacing: .08em; }
+  .anime { padding-bottom: 8%; }
+  figure:hover .anime img { transform: none; }
   .anime small { background: #ff2d78; padding: 2% 4%; font-weight: bold; }
   .anime strong { font-style: italic; letter-spacing: -.085em; }
   .top { align-items: start; text-align: left; padding: 0 9% 3%; }
@@ -84,7 +86,7 @@ const cards = [
   .top strong { font-size: 11cqw; }
   .lyrics strong { text-shadow: 0 2px 10px #091a31; color: #88d8ff; }
   .lyrics small { font-size: 17cqw; }
-  .reel small { position: absolute; top: 7%; }
+  .reel small { position: absolute; top: 7%; padding: .35em .65em; background: #060515d9; border-radius: 3px; }
   .reel strong { font-size: 8cqw; border-bottom: 2px solid #22d3ee; padding-bottom: .5em; }
   .fact small { color: #ffcf45; }
   figcaption { font: 500 1.15rem var(--display); margin-top: 16px; }

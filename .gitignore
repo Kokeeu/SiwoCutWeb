@@ -11,6 +11,7 @@ dist/
 /src/assets/auriculares.webp
 /src/assets/azotea.webp
 /src/assets/directo.webp
+/src/assets/power.webp
 
 # Estado local de AWS Amplify
 /.amplify/
