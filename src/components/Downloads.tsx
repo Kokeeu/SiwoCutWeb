@@ -2,6 +2,19 @@ import { useEffect, useState } from 'react';
 import { detectSystem, fileUrl, installer, latestRelease, platforms, releaseHistory, snapshot, type Release } from '../lib/releases';
 import { repository } from '../lib/project';
 
+const dateFormat = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeZone: 'UTC' });
+
+function releaseDate({ published_at }: Release) {
+  if (typeof published_at !== 'string') return;
+  const timestamp = Date.parse(published_at);
+  if (Number.isFinite(timestamp)) return dateFormat.format(timestamp);
+}
+
+function versionLabel(release: Release) {
+  const date = releaseDate(release);
+  return date ? release.tag_name + ' · ' + date : release.tag_name;
+}
+
 export default function Downloads() {
   const [system, setSystem] = useState<string>();
   const [latest, setLatest] = useState(snapshot);
@@ -9,6 +22,7 @@ export default function Downloads() {
   const [selection, select] = useState('');
   const [historyState, setHistoryState] = useState<'idle' | 'loading' | 'ready' | 'failed'>('idle');
   const release = versions.find(item => item.tag_name === selection) ?? latest;
+  const latestDate = releaseDate(latest);
   const previous = versions.filter(item => item.tag_name !== latest.tag_name);
   const [online, setOnline] = useState(false);
   const hash = release.assets.find(asset => asset.name === 'SHA256SUMS.txt');
@@ -40,12 +54,17 @@ export default function Downloads() {
         <div className="version-picker" aria-live="polite">
           {previous.length ? (
             <select aria-label="Versión para descargar" value={selection} onChange={event => select(event.target.value)}>
-              <option value="">{latest.tag_name}{online ? ' · Última versión' : ''}</option>
-              {previous.map(item => <option key={item.tag_name}>{item.tag_name}</option>)}
+              <option value="">{versionLabel(latest)}{online ? ' · Última' : ''}</option>
+              {previous.map(item => (
+                <option key={item.tag_name} value={item.tag_name}>{versionLabel(item)}</option>
+              ))}
             </select>
           ) : (
             <>
-              <b>{latest.tag_name}</b>
+              <span>
+                <b>{latest.tag_name}</b>
+                {latestDate && <> · <time dateTime={latest.published_at ?? undefined} title="Fecha de publicación">{latestDate}</time></>}
+              </span>
               {historyState === 'idle' && <button onClick={loadHistory}>Cambiar versión ↓</button>}
               {historyState === 'loading' && <span>Buscando versiones…</span>}
               {(historyState === 'failed' || historyState === 'ready') &&

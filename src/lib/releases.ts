@@ -8,10 +8,11 @@ export const platforms = [
 ] as const;
 
 export interface Asset { name: string; size: number }
-export interface Release { tag_name: string; assets: Asset[] }
+export interface Release { tag_name: string; published_at: string | null; assets: Asset[] }
 
 export const snapshot: Release = {
   tag_name: 'v0.20.4',
+  published_at: '2026-12-18T22:44:43Z',
   assets: [
     { name: 'SiwoCut_0.20.4_x64-setup.exe', size: 106012111 },
     { name: 'SiwoCut_0.20.4_x64_en-US.msi', size: 136060928 },
